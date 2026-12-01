@@ -1,0 +1,6 @@
+{
+  "name": "Kerala Social Justice Scheme Portal",
+  "description": "Accessible bilingual welfare scheme portal for the Kerala Social Justice Department featuring guided scheme discovery, search in English and Malayalam, and high-contrast support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@custom-variant high-contrast (&:where(.high-contrast, .high-contrast *));
+
+:root {
+  --bg-canvas: #0b0f14;
+  --bg-surface: #121923;
+  --bg-surface-elevated: #182230;
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #34d399;
+  --accent-primary-ink: #052e16;
+  --accent-warm: #f59e0b;
+  --accent-sky: #38bdf8;
+  --focus-ring: #fde047;
+}
+
+.high-contrast {
+  --bg-canvas: #000000;
+  --bg-surface: #000000;
+  --bg-surface-elevated: #0a0a0a;
+  --border-hairline: #ffffff;
+  --border-strong: #ffd600;
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-muted: #facc15;
+  --accent-primary: #ffd600;
+  --accent-primary-ink: #000000;
+  --accent-warm: #ffd600;
+  --accent-sky: #38bdf8;
+  --focus-ring: #ffd600;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+html.large-text {
+  font-size: 18px;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "DM Sans", "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Bricolage Grotesque", "Noto Sans Malayalam", system-ui, sans-serif;
+}
+
+.font-malayalam {
+  font-family: "Noto Sans Malayalam", "DM Sans", system-ui, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", "Noto Sans Malayalam", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Guaranteed accessible focus indicator across all controls */
+*:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Subtle custom horizontal scrollbar for mobile scheme carousel */
+.scheme-scroll-track {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.scheme-scroll-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scheme-scroll-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scheme-scroll-track::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
